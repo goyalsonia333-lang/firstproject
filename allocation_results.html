@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allocation Results - Smart Allocation Engine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #1f2937;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1e3a8a;
+            padding: 16px 40px;
+            color: #fff;
+        }
+
+        .nav-brand {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .page-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+            color: #111827;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .result-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 22px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .student-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 2px;
+        }
+
+        .student-id {
+            font-size: 0.82rem;
+            color: #9ca3af;
+            margin-bottom: 16px;
+        }
+
+        .arrow-divider {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #9ca3af;
+            font-size: 0.8rem;
+            margin-bottom: 16px;
+        }
+
+        .arrow-divider::before,
+        .arrow-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background-color: #e5e7eb;
+        }
+
+        .internship-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 2px;
+        }
+
+        .internship-company {
+            font-size: 0.88rem;
+            color: #4b5563;
+            margin-bottom: 14px;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #4b5563;
+            margin-bottom: 6px;
+        }
+
+        .meta-row span:first-child {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 9px 16px;
+            background-color: #1e3a8a;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #1e40af;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #6b7280;
+            padding: 60px 20px;
+            background-color: #fff;
+            border-radius: 10px;
+        }
+
+        .score-badge {
+            display: inline-block;
+            background-color: #dcfce7;
+            color: #14532d;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .breakdown {
+            margin: 14px 0;
+            padding: 12px 14px;
+            background-color: #f9fafb;
+            border-radius: 6px;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #4b5563;
+            padding: 3px 0;
+        }
+
+        .breakdown-label {
+            font-weight: 500;
+        }
+
+        .breakdown-value {
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">Smart Allocation Engine</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="page-container">
+
+        <h1>Allocation Results</h1>
+        <p class="subtitle">{{ results|length }} student(s) matched so far</p>
+
+        {% if results %}
+            <div class="result-grid">
+                {% for pair in results %}
+                    {% set student = pair.student %}
+                    {% set internship = pair.internship %}
+                    <div class="result-card">
+                        <div class="student-name">{{ student.name }}</div>
+                        <div class="student-id">{{ student.student_id }} &middot; {{ student.branch or '—' }}</div>
+
+                        <div class="arrow-divider">MATCHED TO</div>
+
+                        {% if internship %}
+                            <div class="internship-title">{{ internship.title }}</div>
+                            <div class="internship-company">{{ internship.company }} &middot; {{ internship.location }}</div>
+
+                            {% if student.match_score %}
+                                <div class="score-badge">Match Score: {{ student.match_score }}/100</div>
+                            {% endif %}
+
+                            <div class="meta-row">
+                                <span>Stipend</span>
+                                <span>₹{{ internship.stipend_inr }} / month</span>
+                            </div>
+                            <div class="meta-row">
+                                <span>Duration</span>
+                                <span>{{ internship.duration_weeks }} weeks</span>
+                            </div>
+
+                            {% set breakdown = student.get_match_breakdown() %}
+                            {% if breakdown %}
+                                <div class="breakdown">
+                                    {% for factor, points in breakdown.items() %}
+                                        <div class="breakdown-row">
+                                            <span class="breakdown-label">{{ factor.replace('_', ' ')|title }}</span>
+                                            <span class="breakdown-value">{{ points }} pts</span>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                            <a href="{{ url_for('internship_details', internship_id=internship.internship_id) }}" class="btn">
+                                View Internship Details
+                            </a>
+                        {% else %}
+                            <p style="color: #9ca3af; font-size: 0.88rem;">Matched internship record not found.</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>No allocations yet. An admin needs to run the allocation process first.</p>
+            </div>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
+

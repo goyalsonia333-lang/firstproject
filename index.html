@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM Internship Scheme — Smart Allocation Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #23262B;
+    --ink-soft: #5C6068;
+    --paper: #F6F3EC;
+    --panel: #FFFFFF;
+    --indigo: #1C2B4A;
+    --indigo-deep: #101A30;
+    --amber: #E0952B;
+    --amber-deep: #C77D1B;
+    --line: #DED8C8;
+    --radius: 4px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', serif;
+    color: var(--indigo-deep);
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--indigo);
+    color: white;
+    padding: 10px 16px;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 16px; top: 16px; }
+
+  header {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--indigo-deep);
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--indigo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--amber);
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 0.94rem;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+  .nav-links a:hover { color: var(--indigo); }
+
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--indigo);
+    color: var(--paper);
+  }
+  .btn-primary:hover { background: var(--indigo-deep); }
+  .btn-ghost {
+    color: var(--indigo);
+    border-color: var(--indigo);
+  }
+  .btn-ghost:hover { background: var(--indigo); color: var(--paper); }
+
+  .btn:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 2px solid var(--amber-deep);
+    outline-offset: 2px;
+  }
+
+  .hero {
+    padding: 88px 0 96px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    font-size: 0.88rem;
+    color: var(--amber-deep);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 4vw, 3.1rem);
+    font-weight: 500;
+    max-width: 15ch;
+  }
+
+  .hero p.lede {
+    margin-top: 22px;
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+  }
+
+  .hero-actions {
+    margin-top: 34px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-actions .btn { padding: 13px 26px; font-size: 0.98rem; }
+
+  .stat-panel {
+    background: var(--indigo);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    color: var(--paper);
+  }
+  .stat-panel h3 {
+    color: var(--paper);
+    font-size: 1rem;
+    font-weight: 500;
+    opacity: 0.75;
+    margin-bottom: 24px;
+  }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 16px 0;
+    border-top: 1px solid rgba(246,243,236,0.14);
+  }
+  .stat-row:first-of-type { border-top: none; }
+  .stat-number {
+    font-family: 'Fraunces', serif;
+    font-size: 1.9rem;
+    color: var(--amber);
+  }
+  .stat-label {
+    font-size: 0.88rem;
+    color: rgba(246,243,236,0.7);
+    text-align: right;
+    max-width: 16ch;
+  }
+
+  .section { padding: 72px 0; }
+  .section-alt { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  .section-head { max-width: 56ch; margin-bottom: 48px; }
+  .section-head h2 { font-size: 1.9rem; font-weight: 500; }
+  .section-head p { margin-top: 12px; color: var(--ink-soft); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+  }
+
+  .step {
+    padding-top: 20px;
+    border-top: 2px solid var(--indigo);
+  }
+  .step-number {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    color: var(--amber-deep);
+  }
+  .step h3 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-top: 10px;
+  }
+  .step p {
+    margin-top: 10px;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+  }
+
+  .roles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .role-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+  }
+
+  .role-card h3 {
+    font-size: 1.3rem;
+    font-weight: 500;
+  }
+
+  .role-card p {
+    color: var(--ink-soft);
+    margin-top: 10px;
+    font-size: 0.96rem;
+  }
+
+  .role-card .btn { margin-top: 20px; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 0;
+  }
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 820px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .roles { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <div class="nav wrap">
+    <a href="/" class="brand">
+      <span class="brand-mark">PM</span>
+      Smart Allocation Engine
+    </a>
+    <nav class="nav-links">
+      <a href="#how-it-works">How it works</a>
+      <a href="#roles">Get started</a>
+      <a href="/login">Log in</a>
+    </nav>
+    <a href="/register" class="btn btn-primary">Register</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">PM Internship Scheme</p>
+        <h1>Matching every student to the internship they're actually right for.</h1>
+        <p class="lede">
+          An AI-driven allocation engine that reads applicant profiles, company requirements,
+          and quota rules together — then produces a fair, explainable match for both sides.
+        </p>
+        <div class="hero-actions">
+          <a href="/register" class="btn btn-primary">Apply as a student</a>
+          <a href="/login" class="btn btn-ghost">Admin login</a>
+        </div>
+      </div>
+
+      <div class="stat-panel">
+        <h3>This allocation cycle</h3>
+        <div class="stat-row">
+          <span class="stat-number">{{ total_students }}</span>
+          <span class="stat-label">students registered</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-number">{{ total_internships }}</span>
+          <span class="stat-label">partner internships open</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-number">{{ match_rate }}%</span>
+          <span class="stat-label">students allocated so far</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="how-it-works">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Three steps from application to offer</h2>
+        <p>No manual shortlisting spreadsheets. The engine runs once admin triggers it, and results are ready the same day.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-number">01</span>
+          <h3>Students apply</h3>
+          <p>Skills, location preference, and ranked internship choices are captured in one form.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">02</span>
+          <h3>Admin runs allocation</h3>
+          <p>The ML pipeline scores every student–internship pair against eligibility and quota rules.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">03</span>
+          <h3>Results are published</h3>
+          <p>Students see their allocated internship; admins can review, override, and export the outcome.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="roles">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Two ways in</h2>
+        <p>The platform serves students applying for placements and admins running the allocation cycle.</p>
+      </div>
+      <div class="roles">
+        <div class="role-card">
+          <h3>I'm a student</h3>
+          <p>Register, submit your internship preferences, and track your allocation status.</p>
+          <a href="/register" class="btn btn-primary">Create student account</a>
+        </div>
+        <div class="role-card">
+          <h3>I'm an admin</h3>
+          <p>Manage internship listings, review registered students, and run the allocation engine.</p>
+          <a href="/login" class="btn btn-ghost">Go to admin login</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>PM Internship Scheme · Smart Allocation Engine</span>
+    <span>Built for the Ministry's internship allocation cycle</span>
+  </div>
+</footer>
+
+</body>
+</html>
+
