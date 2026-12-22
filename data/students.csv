@@ -1,0 +1,51 @@
+student_id,name,email,branch,cgpa,skills,interests,preferred_location,experience_months
+STU001,Aman Patel,aman.patel@example.com,Computer Science,8.82,React;SQL;UI/UX Design;JavaScript,Robotics;Product Management;Data Science;Research & Development,Kolkata,0
+STU002,Vivaan Gupta,vivaan.gupta@example.com,Mechanical Engineering,6.88,Flask;Data Analysis;Networking,Robotics;Product Management;Cybersecurity;Core Engineering,Ahmedabad,1
+STU003,Navya Pandey,navya.pandey@example.com,Computer Science,8.88,Networking;Cloud Computing;Excel;Node.js,Core Engineering;IoT,Pune,0
+STU004,Sai Shah,sai.shah@example.com,Information Technology,7.36,MATLAB;Node.js;Java;UI/UX Design;Deep Learning,Data Science;Cybersecurity;Design;Product Management,Chennai,3
+STU005,Aman Kapoor,aman.kapoor@example.com,Electrical Engineering,8.19,Java;Cybersecurity;React,Data Science;Core Engineering;Design,Kolkata,0
+STU006,Meera Malhotra,meera.malhotra@example.com,Electrical Engineering,6.62,Data Analysis;Cybersecurity;Node.js;Networking;R Programming,Research & Development;Mobile App Development,Bangalore,1
+STU007,Tanvi Singh,tanvi.singh@example.com,Electronics & Communication,7.76,R Programming;Networking;Flask;React;Cybersecurity,Design;IoT;Web Development,Hyderabad,3
+STU008,Aditya Pandey,aditya.pandey@example.com,Electrical Engineering,7.52,Data Analysis;Power BI;Networking,Core Engineering;Mobile App Development;Cloud Computing,Kolkata,2
+STU009,Meera Reddy,meera.reddy@example.com,Civil Engineering,6.53,UI/UX Design;Power BI;Cloud Computing;Communication;AutoCAD,AI/ML;Product Management,Ahmedabad,0
+STU010,Aditi Verma,aditi.verma@example.com,Information Technology,6.58,Cybersecurity;Cloud Computing;MATLAB;C++,Cybersecurity;Research & Development;Cloud Computing,Jaipur,0
+STU011,Priya Bhat,priya.bhat@example.com,Computer Science,8.59,Cybersecurity;Flask;Project Management,IoT;Mobile App Development;Marketing,Mumbai,0
+STU012,Anaya Nair,anaya.nair@example.com,Artificial Intelligence & ML,6.01,Django;Project Management;Machine Learning;JavaScript;R Programming,Design;Mobile App Development;Product Management,Raipur,0
+STU013,Ishaan Joshi,ishaan.joshi@example.com,Electronics & Communication,8.05,MATLAB;Excel;Git,Data Science;Marketing,Remote,3
+STU014,Ira Singh,ira.singh@example.com,Computer Science,6.92,C++;UI/UX Design;Git,IoT;Product Management,Chandigarh,0
+STU015,Krishna Chauhan,krishna.chauhan@example.com,Artificial Intelligence & ML,9.6,Node.js;Django;MATLAB;Cloud Computing,Product Management;IoT,Lucknow,2
+STU016,Saanvi Yadav,saanvi.yadav@example.com,Civil Engineering,7.52,Deep Learning;Django;JavaScript;React;C++,Web Development;Research & Development;Product Management,Hyderabad,1
+STU017,Kiara Sharma,kiara.sharma@example.com,Information Technology,8.69,React;C++;Java,Data Science;Product Management;Core Engineering,Chennai,2
+STU018,Nikhil Iyer,nikhil.iyer@example.com,Chemical Engineering,6.5,React;Git;Cloud Computing;Data Analysis;JavaScript;R Programming,Cybersecurity;Marketing;Design;Robotics,Ahmedabad,3
+STU019,Tanvi Verma,tanvi.verma@example.com,Information Technology,6.23,JavaScript;React;Data Analysis;Flask;Deep Learning,Cybersecurity;AI/ML,Chennai,1
+STU020,Myra Bhat,myra.bhat@example.com,Information Technology,7.68,Java;R Programming;Flask,Data Science;IoT,Remote,0
+STU021,Ananya Rao,ananya.rao@example.com,Artificial Intelligence & ML,7.83,Java;Machine Learning;Communication;Python;Networking;Node.js,Finance;Cybersecurity;Robotics,Lucknow,3
+STU022,Priya Chauhan,priya.chauhan@example.com,Artificial Intelligence & ML,6.59,Data Analysis;Java;Power BI;UI/UX Design;Flask,Robotics;Marketing,Delhi,0
+STU023,Pooja Chatterjee,pooja.chatterjee@example.com,Chemical Engineering,9.49,Java;Django;C++;Machine Learning,Research & Development;Data Science,Bhopal,3
+STU024,Myra Shah,myra.shah@example.com,Information Technology,9.58,Power BI;MATLAB;Java;C++,Mobile App Development;Research & Development;IoT,Jaipur,0
+STU025,Anika Iyer,anika.iyer@example.com,Electrical Engineering,6.91,SQL;Cybersecurity;R Programming;HTML/CSS;Deep Learning;Excel,Web Development;Cloud Computing,Raipur,1
+STU026,Reyansh Gupta,reyansh.gupta@example.com,Chemical Engineering,6.81,SQL;AutoCAD;C++;React;HTML/CSS,Cloud Computing;Product Management,Lucknow,0
+STU027,Kavya Pandey,kavya.pandey@example.com,Chemical Engineering,6.03,Cybersecurity;JavaScript;SQL;Node.js;UI/UX Design,AI/ML;Finance;IoT;Research & Development,Hyderabad,2
+STU028,Kabir Iyer,kabir.iyer@example.com,Civil Engineering,7.92,Java;C++;R Programming;Cloud Computing;Node.js,Web Development;Marketing,Chandigarh,0
+STU029,Aman Kumar,aman.kumar@example.com,Electronics & Communication,8.82,Flask;Python;JavaScript;C++;SQL;Project Management,Design;Marketing,Raipur,1
+STU030,Ishaan Rao,ishaan.rao@example.com,Electronics & Communication,6.16,Java;AutoCAD;Data Analysis;Cybersecurity;React,Data Science;Marketing;Product Management;Cybersecurity,Raipur,2
+STU031,Ishaan Nayak,ishaan.nayak@example.com,Mechanical Engineering,9.29,Cloud Computing;Python;Machine Learning;UI/UX Design,IoT;Cybersecurity;Mobile App Development,Remote,2
+STU032,Myra Kumar,myra.kumar@example.com,Electronics & Communication,8.99,Communication;Java;Git,Core Engineering;Cloud Computing,Pune,0
+STU033,Kiara Singh,kiara.singh@example.com,Computer Science,8.51,Excel;Node.js;C++;UI/UX Design;AutoCAD;Django,Mobile App Development;Product Management;Marketing,Delhi,0
+STU034,Anika Nair,anika.nair@example.com,Biotechnology,9.66,Java;JavaScript;MATLAB;Cloud Computing;AutoCAD,IoT;Marketing;Cybersecurity;Research & Development,Jaipur,0
+STU035,Yash Menon,yash.menon@example.com,Biotechnology,6.72,Networking;Cloud Computing;Python,IoT;Product Management;Mobile App Development;Robotics,Hyderabad,0
+STU036,Anaya Gupta,anaya.gupta@example.com,Electrical Engineering,8.37,UI/UX Design;HTML/CSS;Django,Mobile App Development;Cybersecurity;Marketing,Kolkata,2
+STU037,Riya Mukherjee,riya.mukherjee@example.com,Electronics & Communication,6.73,Cybersecurity;UI/UX Design;Machine Learning;MATLAB;Power BI;HTML/CSS,Product Management;Web Development;Finance,Chennai,0
+STU038,Anaya Pandey,anaya.pandey@example.com,Biotechnology,8.31,Deep Learning;Cybersecurity;Data Analysis;Django;Git,AI/ML;Mobile App Development;Data Science;Finance,Jaipur,2
+STU039,Aman Kapoor,aman.kapoor1@example.com,Electrical Engineering,6.35,Cybersecurity;HTML/CSS;React;Data Analysis,Web Development;Design,Hyderabad,1
+STU040,Kavya Bhat,kavya.bhat@example.com,Information Technology,7.73,Networking;Communication;Git;React,Mobile App Development;Robotics,Delhi,3
+STU041,Shreya Menon,shreya.menon@example.com,Information Technology,8.96,Machine Learning;Networking;Django;Deep Learning,Product Management;Core Engineering,Remote,0
+STU042,Meera Reddy,meera.reddy1@example.com,Artificial Intelligence & ML,8.54,Project Management;Deep Learning;MATLAB;UI/UX Design;Django,Design;Product Management;Cloud Computing,Bangalore,2
+STU043,Karthik Pillai,karthik.pillai@example.com,Civil Engineering,8.86,Project Management;Django;Git;R Programming;React,Cloud Computing;Data Science;Robotics,Chennai,0
+STU044,Navya Mehta,navya.mehta@example.com,Electrical Engineering,9.39,SQL;React;Communication,AI/ML;Robotics;Core Engineering;Data Science,Kolkata,1
+STU045,Kabir Mukherjee,kabir.mukherjee@example.com,Artificial Intelligence & ML,7.58,Cloud Computing;Communication;Project Management;Power BI,Web Development;IoT;Research & Development;Cybersecurity,Ahmedabad,0
+STU046,Aryan Das,aryan.das@example.com,Data Science,9.24,Flask;UI/UX Design;Project Management;MATLAB;React;Git,Finance;Cybersecurity,Ahmedabad,0
+STU047,Yash Mehta,yash.mehta@example.com,Data Science,8.75,SQL;MATLAB;Flask;Python;Communication;Power BI,Mobile App Development;Web Development;Data Science;Design,Kolkata,0
+STU048,Meera Nair,meera.nair@example.com,Computer Science,6.99,Data Analysis;Deep Learning;Excel;Project Management;Communication,IoT;Cybersecurity;Finance,Remote,0
+STU049,Karthik Sharma,karthik.sharma@example.com,Chemical Engineering,6.2,React;R Programming;C++;Project Management;Java,Core Engineering;Design,Remote,0
+STU050,Kavya Reddy,kavya.reddy@example.com,Mechanical Engineering,6.48,Power BI;Data Analysis;Deep Learning,Finance;IoT;Marketing;AI/ML,Raipur,1

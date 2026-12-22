@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — PM Internship Scheme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #23262B;
+    --ink-soft: #5C6068;
+    --paper: #F6F3EC;
+    --panel: #FFFFFF;
+    --indigo: #1C2B4A;
+    --indigo-deep: #101A30;
+    --amber: #E0952B;
+    --amber-deep: #C77D1B;
+    --line: #DED8C8;
+    --error: #B3261E;
+    --radius: 4px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2 {
+    font-family: 'Fraunces', serif;
+    color: var(--indigo-deep);
+    margin: 0;
+  }
+
+  a { color: inherit; }
+
+  .skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--indigo);
+    color: white;
+    padding: 10px 16px;
+    z-index: 100;
+  }
+  .skip-link:focus { left: 16px; top: 16px; }
+
+  header {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 32px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--indigo-deep);
+    text-decoration: none;
+    width: fit-content;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--indigo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--amber);
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .eyebrow {
+    font-size: 0.88rem;
+    color: var(--amber-deep);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .auth-card h1 {
+    font-size: 1.9rem;
+    font-weight: 500;
+  }
+
+  .auth-card p.lede {
+    margin-top: 10px;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+
+  form { margin-top: 32px; }
+
+  .field { margin-bottom: 20px; }
+
+  .field label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 7px;
+  }
+
+  .field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.98rem;
+    color: var(--ink);
+  }
+  .field input:focus-visible {
+    outline: 2px solid var(--amber-deep);
+    outline-offset: 1px;
+    border-color: var(--indigo);
+  }
+
+  .field-hint {
+    font-size: 0.82rem;
+    color: var(--error);
+    margin-top: 6px;
+    display: none;
+  }
+  .field.has-error input { border-color: var(--error); }
+  .field.has-error .field-hint { display: block; }
+
+  .field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: -6px;
+    margin-bottom: 20px;
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .checkbox-row input { width: auto; }
+
+  .link-inline {
+    font-size: 0.9rem;
+    color: var(--indigo);
+    text-decoration: none;
+  }
+  .link-inline:hover { text-decoration: underline; }
+
+  .btn {
+    display: inline-block;
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-size: 0.98rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-align: center;
+    background: var(--indigo);
+    color: var(--paper);
+    transition: background 0.15s ease;
+  }
+  .btn:hover { background: var(--indigo-deep); }
+  .btn:focus-visible {
+    outline: 2px solid var(--amber-deep);
+    outline-offset: 2px;
+  }
+
+  .role-toggle {
+    display: flex;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-top: 28px;
+    overflow: hidden;
+  }
+  .role-toggle button {
+    flex: 1;
+    padding: 10px;
+    background: var(--panel);
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .role-toggle button.active {
+    background: var(--indigo);
+    color: var(--paper);
+  }
+
+  .auth-footer {
+    margin-top: 28px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  .flash {
+    background: #FBEAE9;
+    border: 1px solid var(--error);
+    color: var(--error);
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <a href="/" class="brand">
+    <span class="brand-mark">PM</span>
+    Smart Allocation Engine
+  </a>
+</header>
+
+<main id="main">
+  <div class="auth-card">
+    <p class="eyebrow">Welcome back</p>
+    <h1>Log in to your account</h1>
+    <p class="lede">Enter your credentials to view your dashboard.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/login" novalidate>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        <p class="field-hint">Enter a valid email address.</p>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+        <p class="field-hint">Password is required.</p>
+      </div>
+
+      <div class="field-row">
+        <label class="checkbox-row">
+          <input type="checkbox" name="remember">
+          Remember me
+        </label>
+        <a href="/forgot-password" class="link-inline">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn">Log in</button>
+
+      <div class="role-toggle" role="group" aria-label="Login as">
+        <button type="button" class="active" data-role="student">Student</button>
+        <button type="button" data-role="admin">Admin</button>
+      </div>
+      <input type="hidden" name="role" id="role" value="student">
+    </form>
+
+    <p class="auth-footer">
+      Don't have an account? <a href="/register" class="link-inline">Register here</a>
+    </p>
+  </div>
+</main>
+
+<script>
+  const roleButtons = document.querySelectorAll('.role-toggle button');
+  const roleInput = document.getElementById('role');
+  roleButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      roleButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      roleInput.value = btn.dataset.role;
+    });
+  });
+
+  document.querySelector('form').addEventListener('submit', function (e) {
+    let valid = true;
+    document.querySelectorAll('.field').forEach(field => {
+      const input = field.querySelector('input[required]');
+      if (input && !input.value.trim()) {
+        field.classList.add('has-error');
+        valid = false;
+      } else if (input) {
+        field.classList.remove('has-error');
+      }
+    });
+    if (!valid) e.preventDefault();
+  });
+</script>
+
+</body>
+</html>
+

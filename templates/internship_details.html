@@ -1,0 +1,265 @@
+<!-- internship_details.html - Full details of one internship:
+     description, required skills, eligibility, seats, stipend. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ internship.title }} - Smart Allocation Engine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #1f2937;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1e3a8a;
+            padding: 16px 40px;
+            color: #fff;
+        }
+
+        .nav-brand {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Layout */
+        .page-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #1e3a8a;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Header card */
+        .details-header {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .details-header h1 {
+            font-size: 1.6rem;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .company-line {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #e0e7ff;
+            color: #3730a3;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Info grid */
+        .info-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-card h2 {
+            font-size: 1.1rem;
+            color: #1e3a8a;
+            margin-bottom: 16px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .info-item .label {
+            font-size: 0.8rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 4px;
+        }
+
+        .info-item .value {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .stipend-value {
+            color: #16a34a;
+        }
+
+        /* Skills */
+        .tag-list {
+            margin-top: 8px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #e0e7ff;
+            color: #3730a3;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            margin: 3px 6px 3px 0;
+        }
+
+        /* Eligibility note */
+        .eligibility-note {
+            background-color: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 14px 18px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        .cta-row {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: #1e3a8a;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            background-color: #1e40af;
+        }
+
+        .note {
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">Smart Allocation Engine</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="page-container">
+
+        <a href="{{ url_for('internships') }}" class="back-link">&larr; Back to all internships</a>
+
+        <div class="details-header">
+            <span class="badge">{{ internship.sector }}</span>
+            <h1>{{ internship.title }}</h1>
+            <div class="company-line">{{ internship.company }} &middot; {{ internship.location }}</div>
+        </div>
+
+        <div class="info-card">
+            <h2>Internship Details</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="label">Stipend</div>
+                    <div class="value stipend-value">₹{{ internship.stipend_inr }} / month</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Duration</div>
+                    <div class="value">{{ internship.duration_weeks }} weeks</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Openings</div>
+                    <div class="value">{{ internship.capacity }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Minimum CGPA</div>
+                    <div class="value">{{ internship.min_cgpa }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Location</div>
+                    <div class="value">{{ internship.location }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Internship ID</div>
+                    <div class="value">{{ internship.internship_id }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h2>Required Skills</h2>
+            <div class="tag-list">
+                {% for skill in internship.required_skills.split(';') %}
+                    <span class="tag">{{ skill.strip() }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h2>Eligibility</h2>
+            <div class="eligibility-note">
+                You need a CGPA of at least <strong>{{ internship.min_cgpa }}</strong> and relevant skills listed above
+                to be considered for this internship during allocation.
+            </div>
+        </div>
+
+        <div class="cta-row">
+            <a href="{{ url_for('student_dashboard') }}" class="btn">Back to Dashboard</a>
+            <p class="note">Allocation is automatic — you don't need to apply manually. Update your profile skills to improve your match chances.</p>
+        </div>
+
+    </main>
+
+</body>
+</html>

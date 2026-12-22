@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smart Allocation Engine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #1f2937;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #101a30;
+            padding: 16px 40px;
+            color: #fff;
+        }
+
+        .nav-brand {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .page-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+            color: #111827;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+
+        .flash {
+            background-color: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 10px 16px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #101a30;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        /* Action panel */
+        .action-panel {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .action-panel p {
+            color: #4b5563;
+            font-size: 0.92rem;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 22px;
+            background-color: #101a30;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #1c2b4a;
+        }
+
+        .btn-danger {
+            background-color: #b3261e;
+        }
+
+        .btn-danger:hover {
+            background-color: #8f1e18;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Tables */
+        .table-section {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 28px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .table-section h2 {
+            font-size: 1.15rem;
+            margin-bottom: 16px;
+            color: #101a30;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            color: #6b7280;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.03em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-allocated {
+            background-color: #dcfce7;
+            color: #14532d;
+        }
+
+        .badge-pending {
+            background-color: #fee2e2;
+            color: #7f1d1d;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .empty-note {
+            color: #9ca3af;
+            font-size: 0.88rem;
+            padding: 12px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">Smart Allocation Engine — Admin</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="page-container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}
+                        <p class="flash">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <h1>Admin Dashboard</h1>
+        <p class="subtitle">Overview of students, internships, and allocation status.</p>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-value">{{ students|length }}</div>
+                <div class="stat-label">Total Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ students|selectattr('is_allocated')|list|length }}</div>
+                <div class="stat-label">Allocated</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ students|rejectattr('is_allocated')|list|length }}</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ internships|length }}</div>
+                <div class="stat-label">Total Internships</div>
+            </div>
+        </div>
+
+        <div class="action-panel">
+            <p>Running allocation will match all students with a complete profile to the best available internship, based on skills, CGPA, location, and interests.</p>
+            <div class="btn-group">
+                <form method="POST" action="{{ url_for('run_allocation_route') }}">
+                    <button type="submit" class="btn">Run Allocation</button>
+                </form>
+                <form method="POST" action="{{ url_for('reset_allocation_route') }}"
+                      onsubmit="return confirm('This will clear all current allocation results. Continue?');">
+                    <button type="submit" class="btn btn-danger">Reset Allocation</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <h2>Students</h2>
+            <div class="table-wrapper">
+                {% if students %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Branch</th>
+                                <th>CGPA</th>
+                                <th>Status</th>
+                                <th>Allocated To</th>
+                                <th>Score</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in students %}
+                                <tr>
+                                    <td>{{ student.student_id }}</td>
+                                    <td>{{ student.name }}</td>
+                                    <td>{{ student.branch or '—' }}</td>
+                                    <td>{{ student.cgpa or '—' }}</td>
+                                    <td>
+                                        {% if student.is_allocated %}
+                                            <span class="badge badge-allocated">Allocated</span>
+                                        {% else %}
+                                            <span class="badge badge-pending">Pending</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ student.allocated_internship_id or '—' }}</td>
+                                    <td>{{ student.match_score or '—' }}</td>
+                                    <td>
+                                        <form method="POST" action="{{ url_for('admin_reset_password', student_id=student.id) }}"
+                                              onsubmit="return confirm('Reset password for ' + '{{ student.name }}' + '?');">
+                                            <button type="submit" class="btn" style="padding: 5px 10px; font-size: 0.78rem;">Reset Password</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="empty-note">No students registered yet.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="table-section">
+            <h2>Internships</h2>
+            <div class="table-wrapper">
+                {% if internships %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Company</th>
+                                <th>Location</th>
+                                <th>Seats Filled</th>
+                                <th>Capacity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for internship in internships %}
+                                <tr>
+                                    <td>{{ internship.internship_id }}</td>
+                                    <td>{{ internship.title }}</td>
+                                    <td>{{ internship.company }}</td>
+                                    <td>{{ internship.location }}</td>
+                                    <td>{{ internship.seats_filled }}</td>
+                                    <td>{{ internship.capacity }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="empty-note">No internships added yet.</p>
+                {% endif %}
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
+
+

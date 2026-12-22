@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Smart Allocation Engine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #1f2937;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1e3a8a;
+            padding: 16px 40px;
+            color: #fff;
+        }
+
+        .nav-brand {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Layout */
+        .dashboard-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            color: #111827;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            color: #1e3a8a;
+        }
+
+        /* Flash messages */
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+
+        .flash {
+            background-color: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 10px 16px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* Cards */
+        .profile-card,
+        .allocation-status,
+        .quick-links {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .profile-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .profile-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.95rem;
+            vertical-align: top;
+        }
+
+        .profile-table td:first-child {
+            font-weight: 600;
+            width: 200px;
+            color: #4b5563;
+        }
+
+        /* Tags for skills/interests */
+        .tag {
+            display: inline-block;
+            background-color: #e0e7ff;
+            color: #3730a3;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            margin: 2px 4px 2px 0;
+        }
+
+        /* Allocation status */
+        .status-card {
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .status-allocated {
+            background-color: #dcfce7;
+            border-left: 4px solid #16a34a;
+            color: #14532d;
+        }
+
+        .status-pending {
+            background-color: #fee2e2;
+            border-left: 4px solid #dc2626;
+            color: #7f1d1d;
+        }
+
+        .score-breakdown {
+            margin: 12px 0;
+            padding: 10px 14px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 6px;
+        }
+
+        .score-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            padding: 3px 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 20px;
+            background-color: #1e3a8a;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background-color: #1e40af;
+        }
+
+        .btn-secondary {
+            background-color: #6b7280;
+        }
+
+        .btn-secondary:hover {
+            background-color: #4b5563;
+        }
+
+        .quick-links {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">Smart Allocation Engine</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('internships') }}">Browse Internships</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for message in messages %}
+                        <p class="flash">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <h1>Welcome, {{ student.name }}</h1>
+
+        {% if not student.branch or not student.cgpa or not student.preferred_location %}
+            <div class="status-card status-pending" style="margin-bottom: 20px;">
+                <p>Your profile is incomplete. Add your branch, CGPA, skills, and preferred location to be considered for allocation.</p>
+                <a href="{{ url_for('complete_profile') }}" class="btn" style="margin-top: 10px;">Complete Your Profile</a>
+            </div>
+        {% endif %}
+
+        <section class="profile-card">
+            <h2>Your Profile</h2>
+            <table class="profile-table">
+                <tr><td>Student ID</td><td>{{ student.student_id }}</td></tr>
+                <tr><td>Email</td><td>{{ student.email }}</td></tr>
+                <tr><td>Branch</td><td>{{ student.branch or 'Not set yet' }}</td></tr>
+                <tr><td>CGPA</td><td>{{ student.cgpa or 'Not set yet' }}</td></tr>
+                <tr><td>Preferred Location</td><td>{{ student.preferred_location or 'Not set yet' }}</td></tr>
+                <tr><td>Experience</td><td>{{ student.experience_months }} month(s)</td></tr>
+                <tr>
+                    <td>Skills</td>
+                    <td>
+                        {% if student.get_skills_list() %}
+                            {% for skill in student.get_skills_list() %}
+                                <span class="tag">{{ skill }}</span>
+                            {% endfor %}
+                        {% else %}
+                            Not set yet
+                        {% endif %}
+                    </td>
+                </tr>
+                <tr>
+                    <td>Interests</td>
+                    <td>
+                        {% if student.get_interests_list() %}
+                            {% for interest in student.get_interests_list() %}
+                                <span class="tag">{{ interest }}</span>
+                            {% endfor %}
+                        {% else %}
+                            Not set yet
+                        {% endif %}
+                    </td>
+                </tr>
+            </table>
+            <a href="{{ url_for('complete_profile') }}" class="btn btn-secondary" style="margin-top: 16px;">Edit Profile</a>
+        </section>
+
+        <section class="allocation-status">
+            <h2>Allocation Status</h2>
+
+            {% if student.is_allocated %}
+                <div class="status-card status-allocated">
+                    <p>You have been allocated an internship.</p>
+                    <p><strong>Internship ID:</strong> {{ student.allocated_internship_id }}</p>
+
+                    {% if student.match_score %}
+                        <p style="margin-top: 10px;"><strong>Your Match Score:</strong> {{ student.match_score }}/100</p>
+                    {% endif %}
+
+                    {% set breakdown = student.get_match_breakdown() %}
+                    {% if breakdown %}
+                        <div class="score-breakdown">
+                            {% for factor, points in breakdown.items() %}
+                                <div class="score-row">
+                                    <span>{{ factor.replace('_', ' ')|title }}</span>
+                                    <span>{{ points }} pts</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <a href="{{ url_for('internship_details', internship_id=student.allocated_internship_id) }}" class="btn">
+                        View Internship Details
+                    </a>
+                </div>
+            {% else %}
+                <div class="status-card status-pending">
+                    <p>You have not been allocated an internship yet.</p>
+                    <p>Allocation results will appear here once the matching process runs.</p>
+                </div>
+            {% endif %}
+        </section>
+
+        <section class="quick-links">
+            <a href="{{ url_for('internships') }}" class="btn btn-secondary">Browse All Internships</a>
+        </section>
+
+    </main>
+
+</body>
+</html>
+
+

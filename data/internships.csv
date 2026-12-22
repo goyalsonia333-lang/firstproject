@@ -1,0 +1,51 @@
+internship_id,title,company,sector,location,required_skills,min_cgpa,capacity,stipend_inr,duration_weeks
+INT001,Finance Intern,Tech Mahindra,Finance & Accounts,Hyderabad,Excel;SQL;Communication,7.0,3,8000,24
+INT002,Data Science Intern,Wipro,Data Science,Remote,SQL;Python;Machine Learning,6.0,3,25000,8
+INT003,R&D Intern,HCL Technologies,Research & Development,Delhi,Python;MATLAB,8.0,2,8000,10
+INT004,Product Management Intern,Hindustan Unilever,Product Management,Chennai,Data Analysis;Project Management,6.5,3,10000,24
+INT005,Product Management Intern,JSW Steel,Product Management,Delhi,Project Management;Communication;Data Analysis;Excel,6.0,3,10000,24
+INT006,QA Intern,Larsen & Toubro,Quality Assurance,Hyderabad,Git;SQL;Communication,8.0,2,20000,12
+INT007,Cloud Engineering Intern,Swiggy,Cloud Infrastructure,Lucknow,Cloud Computing;Python,7.0,3,30000,12
+INT008,Embedded Systems Intern,Tata Steel,Embedded Systems,Delhi,C++;Git;MATLAB;Networking,7.0,1,30000,16
+INT009,Machine Learning Intern,PhonePe,Machine Learning,Remote,Cloud Computing;Deep Learning;Machine Learning;Data Analysis,8.0,2,30000,8
+INT010,Machine Learning Intern,Bajaj Auto,Machine Learning,Lucknow,Python;Cloud Computing;Deep Learning,7.0,5,30000,12
+INT011,Robotics Intern,ITC Limited,Robotics & Automation,Delhi,Machine Learning;Python;MATLAB;AutoCAD,6.5,3,10000,16
+INT012,Mechanical Design Intern,PhonePe,Mechanical Design,Bangalore,MATLAB;Project Management;AutoCAD,7.5,2,30000,8
+INT013,Embedded Systems Intern,BHEL,Embedded Systems,Bangalore,Networking;C++;MATLAB;Git,7.5,2,25000,10
+INT014,Machine Learning Intern,Reliance Industries,Machine Learning,Chennai,Machine Learning;Cloud Computing,6.0,2,12000,12
+INT015,Software Development Intern,Tech Mahindra,Software Development,Remote,SQL;C++;Data Structures,6.5,5,8000,16
+INT016,Product Management Intern,BHEL,Product Management,Hyderabad,Excel;Project Management;Communication,7.5,5,25000,8
+INT017,Machine Learning Intern,Larsen & Toubro,Machine Learning,Raipur,Machine Learning;Python;Cloud Computing,8.0,1,10000,8
+INT018,Cybersecurity Intern,Freshworks,Cybersecurity,Kolkata,Python;Cloud Computing,6.0,1,15000,24
+INT019,Cybersecurity Intern,Ola Electric,Cybersecurity,Ahmedabad,Python;Cloud Computing;Networking,7.5,1,10000,16
+INT020,UI/UX Design Intern,NIC,UI/UX Design,Remote,UI/UX Design;JavaScript;Communication,7.0,5,18000,16
+INT021,Cloud Engineering Intern,Zoho,Cloud Infrastructure,Chennai,Networking;Python,7.0,1,8000,24
+INT022,Machine Learning Intern,Swiggy,Machine Learning,Raipur,Cloud Computing;Deep Learning;Python,7.0,1,20000,10
+INT023,Mechanical Design Intern,Adani Group,Mechanical Design,Lucknow,Communication;Project Management,6.5,1,30000,12
+INT024,Software Development Intern,TCS,Software Development,Pune,Git;C++;Java,8.0,2,30000,12
+INT025,Machine Learning Intern,Mahindra & Mahindra,Machine Learning,Raipur,Machine Learning;Data Analysis,6.5,2,15000,16
+INT026,QA Intern,JSW Steel,Quality Assurance,Kolkata,Git;Communication,7.0,5,10000,8
+INT027,Mechanical Design Intern,NIC,Mechanical Design,Kolkata,Communication;Project Management,7.0,1,25000,16
+INT028,Machine Learning Intern,CRED,Machine Learning,Raipur,Machine Learning;Cloud Computing,6.0,1,30000,10
+INT029,QA Intern,NIC,Quality Assurance,Lucknow,Communication;Python;Git;SQL,6.0,5,10000,24
+INT030,Cybersecurity Intern,ISRO,Cybersecurity,Hyderabad,Networking;Cybersecurity,7.0,1,18000,24
+INT031,R&D Intern,ONGC,Research & Development,Bangalore,Communication;Python;MATLAB,7.0,2,25000,24
+INT032,Product Management Intern,Tech Mahindra,Product Management,Raipur,Communication;Project Management;Excel;Data Analysis,6.5,1,12000,16
+INT033,Web Development Intern,Freshworks,Web Development,Jaipur,Node.js;Django,8.0,3,30000,8
+INT034,Data Science Intern,Mahindra & Mahindra,Data Science,Delhi,Data Analysis;Python,6.0,3,30000,24
+INT035,Machine Learning Intern,DRDO,Machine Learning,Hyderabad,Cloud Computing;Machine Learning;Deep Learning,7.0,2,30000,24
+INT036,Business Analyst Intern,ITC Limited,Business Analytics,Ahmedabad,Communication;Power BI;SQL,6.5,2,10000,16
+INT037,Finance Intern,Wipro,Finance & Accounts,Bangalore,Data Analysis;SQL;Excel;Communication,7.0,1,12000,12
+INT038,Electrical Systems Intern,ITC Limited,Electrical Systems,Bhopal,Excel;MATLAB,6.0,2,30000,10
+INT039,Civil Engineering Intern,Reliance Industries,Civil Site Engineering,Mumbai,Excel;Communication;Project Management;AutoCAD,7.5,1,20000,12
+INT040,HR Intern,TCS,Human Resources,Raipur,Excel;Project Management;Communication,6.0,2,20000,24
+INT041,Digital Marketing Intern,Zoho,Digital Marketing,Delhi,Communication;UI/UX Design,6.0,1,18000,12
+INT042,Cloud Engineering Intern,Bajaj Auto,Cloud Infrastructure,Jaipur,Git;Python,7.0,2,12000,24
+INT043,R&D Intern,NIC,Research & Development,Delhi,MATLAB;Python;Data Analysis;Communication,6.5,2,10000,12
+INT044,Machine Learning Intern,Adani Group,Machine Learning,Pune,Python;Machine Learning;Cloud Computing,7.0,1,30000,8
+INT045,Product Management Intern,ISRO,Product Management,Bangalore,Project Management;Communication;Data Analysis,6.0,1,18000,8
+INT046,Mechanical Design Intern,Cognizant,Mechanical Design,Pune,Project Management;Communication;AutoCAD,7.0,2,12000,12
+INT047,Software Development Intern,Bajaj Auto,Software Development,Ahmedabad,Python;Data Structures,8.0,3,15000,24
+INT048,Civil Engineering Intern,Cognizant,Civil Site Engineering,Chennai,AutoCAD;Communication;Project Management,7.5,3,25000,24
+INT049,Mechanical Design Intern,Mahindra & Mahindra,Mechanical Design,Delhi,MATLAB;Project Management;AutoCAD,7.5,2,8000,10
+INT050,Machine Learning Intern,Ola Electric,Machine Learning,Bhopal,Deep Learning;Data Analysis;Python;Cloud Computing,6.0,5,25000,24

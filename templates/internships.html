@@ -1,0 +1,271 @@
+<!-- internships.html - Browsable list/grid of all open internships
+     (title, company, location, seats) for students to explore. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Internships - Smart Allocation Engine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #1f2937;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1e3a8a;
+            padding: 16px 40px;
+            color: #fff;
+        }
+
+        .nav-brand {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Layout */
+        .page-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: #111827;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        /* Filter bar */
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar input,
+        .filter-bar select {
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .filter-bar input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* Grid of internship cards */
+        .internship-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .internship-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .internship-card h3 {
+            font-size: 1.1rem;
+            color: #1e3a8a;
+            margin-bottom: 4px;
+        }
+
+        .company-name {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-bottom: 12px;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #4b5563;
+            margin-bottom: 6px;
+        }
+
+        .meta-row span:first-child {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .tag-list {
+            margin: 10px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #e0e7ff;
+            color: #3730a3;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            margin: 2px 4px 2px 0;
+        }
+
+        .stipend {
+            font-weight: 600;
+            color: #16a34a;
+            margin: 8px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: auto;
+            padding: 10px 16px;
+            background-color: #1e3a8a;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #1e40af;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #6b7280;
+            padding: 60px 20px;
+            background-color: #fff;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">Smart Allocation Engine</div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <main class="page-container">
+
+        <h1>Browse Internships</h1>
+        <p class="subtitle">{{ internships|length }} internship(s) currently available</p>
+
+        <div class="filter-bar">
+            <input type="text" id="searchInput" placeholder="Search by title, company, or skill..." onkeyup="filterCards()">
+            <select id="locationFilter" onchange="filterCards()">
+                <option value="">All Locations</option>
+                {% for internship in internships|unique(attribute='location') %}
+                    <option value="{{ internship.location }}">{{ internship.location }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {% if internships %}
+            <div class="internship-grid" id="internshipGrid">
+                {% for internship in internships %}
+                    <div class="internship-card"
+                         data-title="{{ internship.title|lower }}"
+                         data-company="{{ internship.company|lower }}"
+                         data-skills="{{ internship.required_skills|lower }}"
+                         data-location="{{ internship.location }}">
+
+                        <h3>{{ internship.title }}</h3>
+                        <div class="company-name">{{ internship.company }} &middot; {{ internship.sector }}</div>
+
+                        <div class="meta-row">
+                            <span>Location</span>
+                            <span>{{ internship.location }}</span>
+                        </div>
+                        <div class="meta-row">
+                            <span>Min CGPA</span>
+                            <span>{{ internship.min_cgpa }}</span>
+                        </div>
+                        <div class="meta-row">
+                            <span>Duration</span>
+                            <span>{{ internship.duration_weeks }} weeks</span>
+                        </div>
+                        <div class="meta-row">
+                            <span>Openings</span>
+                            <span>{{ internship.capacity }}</span>
+                        </div>
+
+                        <div class="stipend">₹{{ internship.stipend_inr }} / month</div>
+
+                        <div class="tag-list">
+                            {% for skill in internship.required_skills.split(';') %}
+                                <span class="tag">{{ skill.strip() }}</span>
+                            {% endfor %}
+                        </div>
+
+                        <a href="{{ url_for('internship_details', internship_id=internship.internship_id) }}" class="btn">
+                            View Details
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>No internships available right now. Check back soon.</p>
+            </div>
+        {% endif %}
+
+    </main>
+
+    <script>
+        function filterCards() {
+            const searchValue = document.getElementById('searchInput').value.toLowerCase();
+            const locationValue = document.getElementById('locationFilter').value;
+            const cards = document.querySelectorAll('.internship-card');
+
+            cards.forEach(card => {
+                const matchesSearch =
+                    card.dataset.title.includes(searchValue) ||
+                    card.dataset.company.includes(searchValue) ||
+                    card.dataset.skills.includes(searchValue);
+
+                const matchesLocation = !locationValue || card.dataset.location === locationValue;
+
+                card.style.display = (matchesSearch && matchesLocation) ? 'flex' : 'none';
+            });
+        }
+    </script>
+
+</body>
+</html>

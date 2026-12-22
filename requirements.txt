@@ -1,0 +1,7 @@
+# Python dependencies for smart-allocation-engine
+Flask
+pandas
+numpy
+scikit-learn
+Flask-SQLAlchemy
+Werkzeug

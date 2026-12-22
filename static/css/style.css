@@ -1,0 +1,4 @@
+/* style.css - Single shared stylesheet for all pages
+   (landing, auth forms, student dashboard, admin dashboard).
+   Keeping one file is fine at this project's scale; split later
+   only if it grows unmanageable. */
